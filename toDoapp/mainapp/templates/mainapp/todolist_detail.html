@@ -1,0 +1,30 @@
+{% extends "mainapp/base.html" %}
+
+{% block title %}{{ todolist.listname }}{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1>{{ todolist.listname }}</h1>
+    <form method="post" id="todolist-form">
+        {% csrf_token %}
+        <ul>
+            {% for item in items %}
+                <li class="todo-item {% if item.complete %}completed{% endif %}">
+                    <label>
+                        <input type="checkbox" name="c" value="{{ item.id }}" {% if item.complete %}checked{% endif %}>
+                        <span>{{ item.text }}</span>
+                    </label>
+                </li>
+            {% endfor %}
+        </ul>
+        
+        <div class="todo-actions">
+            <button type="submit" name="save" value="save">Save</button>
+        </div>
+        <div class="todo-new-item">
+            <input type="text" name="text" id="new-item-text" placeholder="New item">
+            <button type="submit" name="newItem" value="newItem">Add Item</button>
+        </div>
+    </form>
+</div>
+{% endblock %} 

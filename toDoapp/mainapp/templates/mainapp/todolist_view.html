@@ -1,0 +1,14 @@
+{% extends "mainapp/base.html" %}
+
+{% block title %}Your To-Do Lists{% endblock %}
+
+{% block content %}
+    <h1>Your To-Do Lists</h1>
+    <ul>
+        {% for todolist in todolists %}
+            <li><a href="{% url 'todolist-detail' todolist.id %}">{{ todolist.listname }}</a></li>
+        {% empty %}
+            <li>No to-do lists found.</li>
+        {% endfor %}
+    </ul>
+{% endblock %} 

@@ -1,0 +1,18 @@
+{% extends "mainapp/base.html" %}
+
+{% block title %}Home{% endblock %}
+
+{% block content %}
+    <h1>Welcome to the To-Do App</h1>
+    <ul>
+        <li><a href="{% url 'todolist-view' %}">View Your To-Do Lists</a></li>
+        <li><a href="{% url 'create' %}">Create To-Do List</a></li>
+        {% if user.is_authenticated %}
+            <li><a href="{% url 'logout' %}">Logout</a></li>
+        {% else %}
+            <li><a href="{% url 'login' %}">Login</a></li>
+            <li><a href="{% url 'register' %}">Register</a></li>
+
+        {% endif %}
+    </ul>
+{% endblock %}

@@ -1,0 +1,15 @@
+{% extends 'mainapp/base.html' %}
+
+{% block title%}Create New List{%  endblock    %}
+
+{% block content%}
+<div class="container">
+    <h1>Create New List</h1>
+    <p>Give your new to-do list a name and start adding tasks.</p>
+    <form method="post" action="/create/">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" name="save">Create new list</button>
+    </form>
+</div>
+{%  endblock    %}

@@ -1,0 +1,15 @@
+{% load static %}
+
+<html>
+    <head>
+        <title>{% block title%}base Title{% endblock %}</title>
+        <link rel="stylesheet" href="{% static 'css/register.css' %}">
+
+    </head>
+    <body>
+        <div id = "content", name="content">
+                {% block content%}
+                {%  endblock    %}
+        </div>
+    </body>
+</html>
